@@ -7,6 +7,7 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
+from date_controls import english_date_range, draft_keys
 from analytics import SENTIMENTS, SEVERITIES, TOPICS, load_reviews, filter_reviews, metrics, trend, topic_summary, export_csv
 
 ROOT = Path(__file__).parent
@@ -14,7 +15,7 @@ st.set_page_config(page_title='RPSD · Reviews', page_icon=str(ROOT/'assets/rpsd
 st.markdown(f'<style>{(ROOT / "styles.css").read_text()}</style>', unsafe_allow_html=True)
 SC = {'Positive': '#649f9b', 'Neutral': '#b7c9d2', 'Negative': '#cd8d76', 'Unclassified': '#e0e6e9'}
 VC = {'None': '#78a7ac', 'Mild': '#ddc796', 'Moderate': '#d9a27f', 'High': '#bb716a', 'Unclassified': '#e0e6e9'}
-FILTER_KEYS = ['source_filter','sentiment_filter','severity_filter','topic_filter','reply','insurance','duplicates','search','reporting_dates','feed_page']
+FILTER_KEYS = ['source_filter','sentiment_filter','severity_filter','topic_filter','reply','insurance','duplicates','search','reporting_dates','feed_page'] + draft_keys('reporting_dates')
 
 def html(value):
     st.markdown(value, unsafe_allow_html=True)
@@ -64,10 +65,7 @@ with st.container(key='titlebar'):
     with a:
         html(f'<div class="header-lockup"><img class="official-inverse-logo" src="data:image/png;base64,{logo_data}" alt="Reproductive Partners Fertility Center–San Diego, a clinical affiliate of UC San Diego Health"><div class="header-divider"></div><h1 class="page-title">Reviews Dashboard</h1></div>')
     with b:
-        dates=st.date_input('Date range',(low,high),min_value=low,max_value=high,format='YYYY-MM-DD',key='reporting_dates')
-if len(dates)!=2:
-    st.info('Select an end date to complete the reporting period.')
-    st.stop()
+        dates=english_date_range(low,high,key='reporting_dates')
 start,end=dates
 with panel('filters'):
     a,b,c,d,e,f=st.columns([1.5,1,1.15,1,.85,.65],vertical_alignment='bottom',gap='small')

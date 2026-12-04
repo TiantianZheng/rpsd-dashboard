@@ -180,3 +180,8 @@ h1.page-title{font-size:39px!important;font-weight:650!important;letter-spacing:
 .st-key-filters [data-testid="stSelectbox"] [role="group"]>button{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;min-width:30px!important;padding:0 6px!important;}
 .st-key-filters [data-testid="stSelectbox"] [role="group"]>button:hover{background:#dce8ee!important;border-radius:5px!important;}
 .st-key-filters [data-testid="stSelectbox"] [role="group"]>button:focus-visible{outline:2px solid #759faf;outline-offset:-2px;}
+
+/* English date control: the browser never supplies month/day labels. */
+.date-range-label{font-size:14px;font-weight:550;color:#bfd4de;line-height:1.4;margin-bottom:5px;}
+.st-key-english-date-range [data-testid="stPopoverButton"]{background:#eaf1f4!important;color:#254a5b!important;border:1px solid #dbe7ed!important;border-radius:8px;min-height:40px;padding:6px 10px!important;}
+.st-key-english-date-range [data-testid="stPopoverButton"] p{font-size:14px;color:#254a5b!important;white-space:nowrap;}

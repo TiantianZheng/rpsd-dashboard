@@ -37,7 +37,7 @@ See the official [deployment instructions](https://docs.streamlit.io/deploy/stre
 
 The dashboard uses a dark blue canvas, light content cards, larger supporting text, and the supplied RPSD brand assets. The logo is displayed in an inverse treatment through CSS to blend into the header; the original image files are preserved. The title uses Times New Roman with serif fallbacks.
 
-- **Filters:** date range, search, source, sentiment, and severity. The compact **More** menu includes topic, owner reply, the original insurance-period tag, and flagged duplicate texts.
+- **Filters:** date range, search, source, sentiment, and severity. The date selector uses explicit English month names and buttons, independent of browser language; draft dates take effect only after **Apply date range** is clicked. The compact **More** menu includes topic, owner reply, the original insurance-period tag, and flagged duplicate texts.
 - **Summary cards:** average star rating, review count, positive sentiment share, and High severity count.
 - **Sentiment trends:** monthly, quarterly, or yearly review counts, sentiment shares, or average `sentiment_score`.
 - **Severity distribution:** a donut chart, category counts, and the average existing `severity_score`.
@@ -81,6 +81,7 @@ The data tests cover preservation of existing scores, missing classifications, d
 | --- | --- |
 | `app.py` | Streamlit interface and chart rendering |
 | `analytics.py` | CSV loading, validation, filtering, and aggregation |
+| `date_controls.py` | English-only date selection and range validation |
 | `styles.css` | Typography, colors, spacing, and responsive layout |
 | `.streamlit/config.toml` | Streamlit theme and server configuration |
 | `data/reviews.csv` | Current review dataset |
