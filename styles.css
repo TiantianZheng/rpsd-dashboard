@@ -162,3 +162,21 @@ h1.page-title{font-size:39px!important;font-weight:650!important;letter-spacing:
 
 /* Separate the summary cards from the chart row. */
 .st-key-kpis{margin-bottom:22px!important;}
+
+/* Final balance: stronger clinic identity and shorter summary cards. */
+.official-inverse-logo{width:292px;max-width:44%;filter:grayscale(1) invert(1) brightness(1.75);}
+.header-lockup{gap:20px;}
+.metric-card{min-height:0!important;padding:16px 20px 14px!important;}
+.metric-value,.metric-rating .metric-value{margin:8px 0 3px;line-height:1.15;}
+.metric-note,.metric-rating .metric-note{min-height:42px;margin-top:6px;}
+.metric-spacer{height:13px;}
+.rating-stars{height:13px;line-height:13px;}
+@media(max-width:1050px){.official-inverse-logo{width:265px;max-width:44%;}.header-lockup{gap:16px;}}
+@media(max-width:850px){.official-inverse-logo{width:245px;max-width:46%;}.header-lockup{gap:16px;}}
+@media(max-width:480px){.official-inverse-logo{width:205px;max-width:47%;}.header-lockup{gap:12px;}.metric-card{padding:14px 15px 12px!important;}}
+
+/* Blend dropdown arrows into their input instead of separate white blocks. */
+.st-key-filters [data-testid="stSelectbox"] [role="group"]{background:transparent!important;}
+.st-key-filters [data-testid="stSelectbox"] [role="group"]>button{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;min-width:30px!important;padding:0 6px!important;}
+.st-key-filters [data-testid="stSelectbox"] [role="group"]>button:hover{background:#dce8ee!important;border-radius:5px!important;}
+.st-key-filters [data-testid="stSelectbox"] [role="group"]>button:focus-visible{outline:2px solid #759faf;outline-offset:-2px;}

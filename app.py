@@ -60,7 +60,7 @@ low,high=df._date.min().date(),df._date.max().date()
 
 logo_data=base64.b64encode((ROOT/'assets/rpsd-logo.png').read_bytes()).decode()
 with st.container(key='titlebar'):
-    a,b=st.columns([2.1,1],vertical_alignment='center')
+    a,b=st.columns([2.25,1],vertical_alignment='center')
     with a:
         html(f'<div class="header-lockup"><img class="official-inverse-logo" src="data:image/png;base64,{logo_data}" alt="Reproductive Partners Fertility Center–San Diego, a clinical affiliate of UC San Diego Health"><div class="header-divider"></div><h1 class="page-title">Reviews Dashboard</h1></div>')
     with b:
